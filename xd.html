@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Plugin SDXL Google</title></head>
+<body>
+  <textarea id="prompt" placeholder="Describe tu imagen..." style="width:100%;height:4em;"></textarea><br>
+  <button onclick="generate()">Generar imagen</button><br>
+  <img id="img" style="max-width:100%;margin-top:1em;border:1px solid #444;">
+  <script>
+    async function generate(){
+      const prompt = document.getElementById("prompt").value;
+      try {
+        const resp = await fetch("https://google-sdxl.hf.space/run/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: [prompt, 1024, 1024] })
+        });
+        if (!resp.ok) throw new Error(resp.status);
+        const j = await resp.json();
+        document.getElementById("img").src = j.data[0];
+      } catch(e) {
+        alert("Error: " + e);
+        console.error(e);
+      }
+    }
+  </script>
+</body>
+</html>
